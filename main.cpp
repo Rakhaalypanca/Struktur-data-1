@@ -21,8 +21,10 @@ int main() {
              << "10. Tampil semua ancaman 11. Tampil semua aset 12. Tampil aset dari ancaman\n"
              << "13. Tampil semua insiden 14. Isi data contoh    15. Ancaman dari aset (m)\n"
              << "16. Ancaman + Aset (n)   17. Aset + Ancaman (o) 18. Hitung Aset Ancaman\n"
+             << "19. Hitung ancaman aset (q) 20. Aset tanpa ancaman (r)\n"
+             << "21. Ancaman tanpa aset (s)  22. Edit relasi (t)\n"
              << " 0. Keluar\n";
-        pilih = inputAngka("Pilih: ", 0, 18);
+        pilih = inputAngka("Pilih: ", 0, 22);
 
         if (pilih == 1) {
             cout << "ID ancaman: "; cin >> a.id;
@@ -92,7 +94,7 @@ int main() {
             else showAsetOfAncaman(LI, p);
         } else if (pilih == 13) {
             showAllInsiden(LI);
-                } else if (pilih == 15) {
+        } else if (pilih == 15) {
             cout << "ID aset: "; cin >> ids; c = findAset(LS, ids);
             if (c == NULL) cout << "Aset tidak ditemukan\n";
             else showAncamanOfAset(LI, c);
@@ -104,6 +106,44 @@ int main() {
             cout << "ID ancaman: "; cin >> ida; p = findAncaman(LA, ida);
             if (p == NULL) cout << "Ancaman tidak ditemukan\n";
             else cout << "Jumlah aset terdampak: " << countAsetOfAncaman(LI, p) << endl;
+        } else if (pilih == 19) {
+            cout << "ID aset: "; cin >> ids; c = findAset(LS, ids);
+            if (c == NULL) cout << "Aset tidak ditemukan\n";
+            else cout << "Jumlah ancaman pada aset: " << countAncamanOfAset(LI, c) << endl;
+        } else if (pilih == 20) {
+            cout << "Jumlah aset tanpa ancaman: " << countAsetTanpaAncaman(LS, LI) << endl;
+        } else if (pilih == 21) {
+            cout << "Jumlah ancaman tanpa aset terdampak: " << countAncamanTanpaAset(LA, LI) << endl;
+        } else if (pilih == 22) {
+            cout << "1. Ganti aset dari ancaman tertentu\n2. Ganti ancaman dari aset tertentu\n";
+            int mode = inputAngka("Pilih (1/2): ", 1, 2);
+            int hasil;
+            string idb;
+            adrAset cBaru;
+            adrAncaman pBaru;
+            if (mode == 1) {
+                cout << "ID ancaman: ";   cin >> ida; p = findAncaman(LA, ida);
+                cout << "ID aset lama: "; cin >> ids; c = findAset(LS, ids);
+                cout << "ID aset baru: "; cin >> idb; cBaru = findAset(LS, idb);
+                if (p == NULL || c == NULL || cBaru == NULL) cout << "Gagal: data tidak ditemukan\n";
+                else {
+                    hasil = gantiAsetInsiden(LI, p, c, cBaru);
+                    if (hasil == 0) cout << "Berhasil: aset pada insiden diganti\n";
+                    else if (hasil == 1) cout << "Gagal: relasi lama tidak ada\n";
+                    else cout << "Gagal: relasi baru sudah ada\n";
+                }
+            } else {
+                cout << "ID aset: ";          cin >> ids; c = findAset(LS, ids);
+                cout << "ID ancaman lama: ";  cin >> ida; p = findAncaman(LA, ida);
+                cout << "ID ancaman baru: ";  cin >> idb; pBaru = findAncaman(LA, idb);
+                if (p == NULL || c == NULL || pBaru == NULL) cout << "Gagal: data tidak ditemukan\n";
+                else {
+                    hasil = gantiAncamanInsiden(LI, p, pBaru, c);
+                    if (hasil == 0) cout << "Berhasil: ancaman pada insiden diganti\n";
+                    else if (hasil == 1) cout << "Gagal: relasi lama tidak ada\n";
+                    else cout << "Gagal: relasi baru sudah ada\n";
+                }
+            }
         } else if (pilih == 14) {
             if (LA.first != NULL || LS.first != NULL) cout << "Kosongkan data dulu (hanya untuk list kosong)\n";
             else {
