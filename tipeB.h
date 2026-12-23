@@ -66,45 +66,11 @@ void showAncamanDanAset(ListAncaman LA, ListInsiden LI);
 void showAsetDanAncaman(ListAset LS, ListInsiden LI);
 int countAsetOfAncaman(ListInsiden L, adrAncaman p);
 
-/* ---------- Progress 3: q, r, s, t ---------- */
-// q: count jumlah ancaman yang menyerang aset tertentu
-int countAncamanOfAset(ListInsiden L, adrAset c) {
-    int n = 0;
-    for (adrInsiden r = L.first; r != NULL; r = r->next)
-        if (r->aset == c) n++;
-    return n;
-}
-// r: count aset yang tidak memiliki ancaman
-int countAsetTanpaAncaman(ListAset LS, ListInsiden LI) {
-    int n = 0;
-    for (adrAset c = LS.first; c != NULL; c = c->next)
-        if (countAncamanOfAset(LI, c) == 0) n++;
-    return n;
-}
-// s: count ancaman yang tidak memiliki aset terdampak
-int countAncamanTanpaAset(ListAncaman LA, ListInsiden LI) {
-    int n = 0;
-    for (adrAncaman p = LA.first; p != NULL; p = p->next)
-        if (countAsetOfAncaman(LI, p) == 0) n++;
-    return n;
-}
-// t1: ganti aset dari ancaman tertentu (pointer child diubah)
-// hasil: 0 = berhasil, 1 = relasi lama tidak ada, 2 = relasi baru sudah ada
-int gantiAsetInsiden(ListInsiden &L, adrAncaman p, adrAset cLama, adrAset cBaru) {
-    adrInsiden r = findInsiden(L, p, cLama);
-    if (r == NULL) return 1;
-    if (findInsiden(L, p, cBaru) != NULL) return 2;
-    r->aset = cBaru;
-    return 0;
-}
-// t2: ganti ancaman dari aset tertentu (pointer parent diubah)
-// hasil: 0 = berhasil, 1 = relasi lama tidak ada, 2 = relasi baru sudah ada
-int gantiAncamanInsiden(ListInsiden &L, adrAncaman pLama, adrAncaman pBaru, adrAset c) {
-    adrInsiden r = findInsiden(L, pLama, c);
-    if (r == NULL) return 1;
-    if (findInsiden(L, pBaru, c) != NULL) return 2;
-    r->ancaman = pBaru;
-    return 0;
-}
+// Progress 3: count (q, r, s) dan edit relasi (t)
+int countAncamanOfAset(ListInsiden L, adrAset c);
+int countAsetTanpaAncaman(ListAset LS, ListInsiden LI);
+int countAncamanTanpaAset(ListAncaman LA, ListInsiden LI);
+int gantiAsetInsiden(ListInsiden &L, adrAncaman p, adrAset cLama, adrAset cBaru);
+int gantiAncamanInsiden(ListInsiden &L, adrAncaman pLama, adrAncaman pBaru, adrAset c);
 
 #endif
