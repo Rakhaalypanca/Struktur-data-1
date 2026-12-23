@@ -1,4 +1,4 @@
-#include "tipeB.h"
+#include "tubes.h"
 
 /* ---------- Membuat element ---------- */
 adrAncaman createElmAncaman(Ancaman x) {
